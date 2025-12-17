@@ -5,11 +5,12 @@ interface Props {
   icon?: string;
   workflowJson?: string;
   workflowSlug?: string;
+  demoUrl?: string;
   resources?: { icon: string; label: string; url: string }[];
   skills?: string[];
 }
 
-const { variant, title, icon, workflowJson, workflowSlug, resources, skills } = Astro.props;
+const { variant, title, icon, workflowJson, workflowSlug, demoUrl, resources, skills } = Astro.props;
 ---
 
 {variant === 'workflow' && (
@@ -20,6 +21,17 @@ const { variant, title, icon, workflowJson, workflowSlug, resources, skills } = 
         </div>
         <p class="text-slate-400 text-sm mb-4">Import directly into your n8n instance to get started immediately.</p>
         <div class="space-y-3">
+            {demoUrl && (
+                <a
+                    href={demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-xl py-3 px-6 flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-rose-900/30"
+                >
+                    <iconify-icon icon="lucide:play" width="18"></iconify-icon>
+                    Try Live Demo
+                </a>
+            )}
             <button
                 class="copy-workflow-btn w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl py-3 px-6 flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-emerald-900/30 group"
                 data-workflow={workflowJson}

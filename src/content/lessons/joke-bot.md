@@ -106,5 +106,8 @@ bonusIdeas:
 prevLesson:
   title: "Holiday Countdown Bot"
   slug: "countdown-bot"
+nextLesson:
+  title: "Naughty or Nice Calculator"
+  slug: "naughty-nice"
 videoId: "WMw-DpGtWc0"
 ---

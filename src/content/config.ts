@@ -61,6 +61,7 @@ const lessons = defineCollection({
     prevLesson: lessonLinkSchema.optional(),
     workflowJson: z.string().optional(),
     workflowFile: z.string().optional(),
+    demoUrl: z.string().optional(),
     // Card display fields
     shareWith: z.string().optional(),
     businessSkill: z.string().optional(),
