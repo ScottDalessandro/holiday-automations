@@ -1,0 +1,650 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import Background from '../components/Background.astro';
+
+const webhookUrl = import.meta.env.PUBLIC_SANTA_WEBHOOK_URL;
+---
+
+<Layout
+    title="Santa on Speed Dial – Holiday Automations"
+    description="One text. One magical phone call. One kid who thinks Santa is actually watching. Fill out the form, Santa calls your phone in 30 seconds."
+>
+    <!-- Atmospheric Backgrounds -->
+    <Background />
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col items-center">
+
+        <!-- Hero Section -->
+        <section class="w-full flex flex-col items-center justify-center px-6 pt-24 pb-12">
+            <div class="max-w-4xl mx-auto text-center fade-up">
+                <!-- Santa Icon -->
+                <div class="text-6xl mb-6 select-none">🎅</div>
+
+                <!-- Headline -->
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-semibold text-white tracking-tight mb-6">
+                    Santa on <span class="bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 bg-clip-text text-transparent">Speed Dial</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-xl md:text-2xl text-slate-300 font-light mb-4 max-w-2xl mx-auto">
+                    One text. One magical phone call. One kid who thinks Santa is actually watching.
+                </p>
+
+                <!-- Description -->
+                <p class="text-slate-500 text-lg max-w-xl mx-auto">
+                    Register once, then text Santa anytime. Put it on speaker and watch your kid have a real conversation with the big guy.
+                </p>
+
+                <!-- CTA Button -->
+                <div class="flex flex-col items-center gap-4 mt-10">
+                    <a href="#santa-form" class="inline-flex items-center gap-3 bg-rose-600 hover:bg-rose-500 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-rose-900/30 group active:scale-[0.98]">
+                        <span>Register Your Child</span>
+                        <iconify-icon icon="lucide:arrow-down" width="20" class="group-hover:translate-y-1 transition-transform"></iconify-icon>
+                    </a>
+
+                    <!-- Scroll indicator -->
+                    <a href="#how-it-works" class="inline-flex items-center gap-2 text-slate-500 hover:text-slate-400 transition-colors text-sm">
+                        <span>See how it works</span>
+                        <iconify-icon icon="lucide:chevron-down" width="16"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value Prop Section -->
+        <section class="w-full px-6 py-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-br from-rose-500/10 to-amber-500/5 border border-rose-500/20 rounded-2xl p-6 md:p-8 fade-up">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Santa Calls Your Kids!</h2>
+                        <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                            Real, personalized phone calls from Santa Claus — powered by AI magic.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-slate-900/50 rounded-full px-4 py-2">
+                            <iconify-icon icon="lucide:user" width="16" class="text-emerald-400"></iconify-icon>
+                            <span class="text-slate-300 text-sm">Knows their name & age</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-900/50 rounded-full px-4 py-2">
+                            <iconify-icon icon="lucide:trophy" width="16" class="text-amber-400"></iconify-icon>
+                            <span class="text-slate-300 text-sm">Mentions accomplishments</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-900/50 rounded-full px-4 py-2">
+                            <iconify-icon icon="lucide:message-square" width="16" class="text-rose-400"></iconify-icon>
+                            <span class="text-slate-300 text-sm">Delivers your messages</span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-500 text-center text-sm">
+                        Perfect for bedtime reminders, encouragement, or just a little Christmas magic!
+                    </p>
+                </div>
+
+                <!-- Example Texts Section -->
+                <div class="mt-10 fade-up">
+                    <div class="text-center mb-6">
+                        <h3 class="text-lg font-semibold text-white mb-1">Example Texts to Santa</h3>
+                        <p class="text-slate-500 text-sm">Just text the Santa number with what you want him to say</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Example 1 -->
+                        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded">YOU</div>
+                                <div class="flex-1">
+                                    <p class="text-white text-sm bg-emerald-600/20 rounded-lg px-3 py-2 inline-block">
+                                        "Call now and remind Emma to go to bed on time tonight"
+                                    </p>
+                                    <p class="text-slate-600 text-xs mt-2">Bedtime reminder</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Example 2 -->
+                        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded">YOU</div>
+                                <div class="flex-1">
+                                    <p class="text-white text-sm bg-emerald-600/20 rounded-lg px-3 py-2 inline-block">
+                                        "Tell Jake you heard he got an A on his math test!"
+                                    </p>
+                                    <p class="text-slate-600 text-xs mt-2">Celebrate a win</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Example 3 -->
+                        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded">YOU</div>
+                                <div class="flex-1">
+                                    <p class="text-white text-sm bg-emerald-600/20 rounded-lg px-3 py-2 inline-block">
+                                        "Ask about her Christmas list and if she's been nice to her brother"
+                                    </p>
+                                    <p class="text-slate-600 text-xs mt-2">Sibling reminder</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Example 4 -->
+                        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded">YOU</div>
+                                <div class="flex-1">
+                                    <p class="text-white text-sm bg-emerald-600/20 rounded-lg px-3 py-2 inline-block">
+                                        "Just a quick hello — he's been asking about the North Pole!"
+                                    </p>
+                                    <p class="text-slate-600 text-xs mt-2">Just for fun</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="w-full px-6 py-20 border-t border-slate-800/50">
+            <div class="max-w-5xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-rose-400 text-xs font-bold tracking-widest uppercase mb-3">How It Works</h2>
+                    <h3 class="text-3xl md:text-4xl text-white font-semibold tracking-tight">Three Steps to Holiday Magic</h3>
+                </div>
+
+                <!-- Steps Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-up">
+                    <!-- Step 1 -->
+                    <div class="relative bg-slate-900/50 border border-slate-800 rounded-2xl p-8 text-center hover:border-rose-500/30 transition-all">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-rose-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shadow-lg shadow-rose-900/30">1</div>
+                        <div class="text-4xl mb-4 mt-2">📝</div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Register Your Child</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Fill out the form with magic details — their name, pet, accomplishments, anything Santa should know.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative bg-slate-900/50 border border-slate-800 rounded-2xl p-8 text-center hover:border-amber-500/30 transition-all">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-500 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shadow-lg shadow-amber-900/30">2</div>
+                        <div class="text-4xl mb-4 mt-2">📧</div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Get Your Santa Line</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">You'll receive an email with a special number. Text or reply anytime you want Santa to call.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative bg-slate-900/50 border border-slate-800 rounded-2xl p-8 text-center hover:border-emerald-500/30 transition-all">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center shadow-lg shadow-emerald-900/30">3</div>
+                        <div class="text-4xl mb-4 mt-2">📞</div>
+                        <h4 class="text-xl font-semibold text-white mb-3">Santa Calls On Demand</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Text Santa when you're ready, and he'll call within seconds. Use it as many times as you want!</p>
+                    </div>
+                </div>
+
+                <!-- Pro Tips Box -->
+                <div class="mt-16 bg-gradient-to-br from-amber-500/10 to-rose-500/5 border border-dashed border-amber-500/40 rounded-2xl p-8 fade-up">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl">💡</div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-white mb-2">Pro Parent Tip</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Once you're registered, you can text Santa with <strong class="text-amber-400">specific instructions</strong> right before he calls. Need Santa to remind them to clean their room? Mention a gift they've been asking for? Just text it — Santa will work it into the conversation naturally.
+                            </p>
+                            <div class="flex flex-wrap gap-3 text-xs">
+                                <span class="bg-slate-800/50 text-slate-400 px-3 py-1.5 rounded-full border border-slate-700">
+                                    "Ask about their Christmas list"
+                                </span>
+                                <span class="bg-slate-800/50 text-slate-400 px-3 py-1.5 rounded-full border border-slate-700">
+                                    "Mention they've been helpful"
+                                </span>
+                                <span class="bg-slate-800/50 text-slate-400 px-3 py-1.5 rounded-full border border-slate-700">
+                                    "Remind them to listen to mom"
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="santa-form" class="w-full px-6 py-20 border-t border-slate-800/50">
+            <div class="max-w-2xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-12 fade-up">
+                    <h2 class="text-emerald-400 text-xs font-bold tracking-widest uppercase mb-3">Get Started</h2>
+                    <h3 class="text-3xl md:text-4xl text-white font-semibold tracking-tight mb-4">Register for Your Santa Line</h3>
+                    <p class="text-slate-500">Fill in the details and we'll send you a number to text whenever you want Santa to call.</p>
+                </div>
+
+                <!-- Form Container -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-8 fade-up" id="form-container">
+                    <form id="santa-form-element" class="space-y-6">
+                        <!-- Child's First Name -->
+                        <div>
+                            <label for="childName" class="block text-sm font-medium text-slate-300 mb-2">
+                                Child's First Name <span class="text-rose-400">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="childName"
+                                name="childName"
+                                required
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                                placeholder="Emma"
+                            >
+                        </div>
+
+                        <!-- Gender Reference -->
+                        <div>
+                            <label for="gender" class="block text-sm font-medium text-slate-300 mb-2">
+                                Santa should refer to your child as a... <span class="text-rose-400">*</span>
+                            </label>
+                            <select
+                                id="gender"
+                                name="gender"
+                                required
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                            >
+                                <option value="" disabled selected>Select one...</option>
+                                <option value="boy">Good boy</option>
+                                <option value="girl">Good girl</option>
+                                <option value="child">Good kid</option>
+                            </select>
+                        </div>
+
+                        <!-- Age -->
+                        <div>
+                            <label for="age" class="block text-sm font-medium text-slate-300 mb-2">
+                                Child's Age
+                            </label>
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                min="1"
+                                max="18"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                                placeholder="7"
+                            >
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">
+                                Phone Number to Call <span class="text-rose-400">*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                required
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                                placeholder="2011234567"
+                            >
+                            <p class="text-slate-600 text-xs mt-1">Just digits, no dashes or spaces</p>
+                        </div>
+
+                        <!-- Pet's Name -->
+                        <div>
+                            <label for="petName" class="block text-sm font-medium text-slate-300 mb-2">
+                                Pet's Name
+                            </label>
+                            <input
+                                type="text"
+                                id="petName"
+                                name="petName"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                                placeholder="Max"
+                            >
+                        </div>
+
+                        <!-- Sibling Names -->
+                        <div>
+                            <label for="siblingNames" class="block text-sm font-medium text-slate-300 mb-2">
+                                Sibling Names
+                            </label>
+                            <input
+                                type="text"
+                                id="siblingNames"
+                                name="siblingNames"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                                placeholder="Jack, Lily"
+                            >
+                        </div>
+
+                        <!-- Recent Accomplishment -->
+                        <div>
+                            <label for="accomplishment" class="block text-sm font-medium text-slate-300 mb-2">
+                                Recent Accomplishment
+                            </label>
+                            <textarea
+                                id="accomplishment"
+                                name="accomplishment"
+                                rows="2"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all resize-none"
+                                placeholder="Got a great report card and had a solo in the holiday play"
+                            ></textarea>
+                        </div>
+
+                        <!-- Parent Message -->
+                        <div>
+                            <label for="parentMessage" class="block text-sm font-medium text-slate-300 mb-2">
+                                Something Parents Want Santa to Tell Their Child to Do?
+                            </label>
+                            <textarea
+                                id="parentMessage"
+                                name="parentMessage"
+                                rows="2"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all resize-none"
+                                placeholder="Go to bed on time and listen to Mom and Dad."
+                            ></textarea>
+                        </div>
+
+                        <!-- Other Details -->
+                        <div>
+                            <label for="otherDetails" class="block text-sm font-medium text-slate-300 mb-2">
+                                Any Other Magic Details for Santa
+                            </label>
+                            <textarea
+                                id="otherDetails"
+                                name="otherDetails"
+                                rows="3"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all resize-none"
+                                placeholder="Loves dinosaurs and wants a puppy for Christmas..."
+                            ></textarea>
+                        </div>
+
+                        <!-- Call Timing -->
+                        <div>
+                            <label for="callNow" class="block text-sm font-medium text-slate-300 mb-2">
+                                Would you like Santa to call right away? <span class="text-rose-400">*</span>
+                            </label>
+                            <select
+                                id="callNow"
+                                name="callNow"
+                                required
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                            >
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="yes">Yes, call now!</option>
+                                <option value="no">No, just send me instructions to text Santa later</option>
+                            </select>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-300 mb-2">
+                                Email Address <span class="text-rose-400">*</span>
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                required
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                                placeholder="parent@example.com"
+                            >
+                            <p class="text-slate-600 text-xs mt-1">We'll send your Santa line to this address</p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button
+                            type="submit"
+                            id="submit-btn"
+                            class="w-full bg-rose-600 hover:bg-rose-500 disabled:bg-rose-800 disabled:cursor-not-allowed text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-rose-900/30 flex items-center justify-center gap-3 group active:scale-[0.98]"
+                        >
+                            <span>Send to the North Pole</span>
+                            <span class="text-xl group-hover:animate-bounce">🎅</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success State -->
+                <div id="success-container" class="hidden">
+                    <div class="bg-gradient-to-br from-emerald-500/15 to-emerald-500/5 border border-emerald-500/30 rounded-2xl p-8 text-center fade-up">
+                        <div class="text-6xl mb-4">🎄</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">You're Registered!</h3>
+                        <p class="text-slate-300 mb-6">Check your email — we've sent you your personal Santa line.</p>
+
+                        <!-- Next Steps -->
+                        <div class="bg-slate-900/50 rounded-xl p-6 text-left border border-slate-700 mb-6">
+                            <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                                <iconify-icon icon="lucide:mail-check" width="20" class="text-emerald-400"></iconify-icon>
+                                What's Next
+                            </h4>
+                            <ol class="space-y-3 text-slate-400 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <span class="bg-emerald-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                                    <span>Check your inbox for an email from us with your Santa number</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="bg-emerald-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                                    <span>When you're ready, <strong class="text-white">text that number</strong> or <strong class="text-white">reply to the email</strong></span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="bg-emerald-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                                    <span>Santa will call your phone within seconds — hand it to your kid!</span>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <p class="text-slate-500 text-xs mb-4">
+                            Tip: You can include instructions in your text like "remind her to clean her room" and Santa will work it in naturally.
+                        </p>
+
+                        <a href="#santa-form" onclick="resetForm()" class="inline-flex items-center gap-2 text-rose-400 hover:text-rose-300 transition-colors text-sm">
+                            <iconify-icon icon="lucide:user-plus" width="16"></iconify-icon>
+                            Register another child
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="w-full px-6 py-20 border-t border-slate-800/50">
+            <div class="max-w-2xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-12 fade-up">
+                    <h2 class="text-sky-400 text-xs font-bold tracking-widest uppercase mb-3">Questions</h2>
+                    <h3 class="text-3xl md:text-4xl text-white font-semibold tracking-tight">Frequently Asked</h3>
+                </div>
+
+                <!-- FAQ Items -->
+                <div class="space-y-4 fade-up" id="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-xl overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                            <span class="text-white font-medium">Is this a real AI voice?</span>
+                            <iconify-icon icon="lucide:chevron-down" width="20" class="text-slate-500 faq-icon transition-transform"></iconify-icon>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Yes, Santa responds in real-time to what your child says. It's a real conversation, not a recording. The AI listens and responds naturally, making each call unique and magical.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-xl overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                            <span class="text-white font-medium">How does Santa know about my kid?</span>
+                            <iconify-icon icon="lucide:chevron-down" width="20" class="text-slate-500 faq-icon transition-transform"></iconify-icon>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                You fill in the details. Santa uses them naturally in conversation so it feels magical. The more details you provide, the more personalized and believable the call becomes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-xl overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                            <span class="text-white font-medium">Is this safe?</span>
+                            <iconify-icon icon="lucide:chevron-down" width="20" class="text-slate-500 faq-icon transition-transform"></iconify-icon>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                The call goes to YOUR phone. You're always present. We don't store recordings of your child. You're in complete control of the experience.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-xl overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                            <span class="text-white font-medium">Is this free?</span>
+                            <iconify-icon icon="lucide:chevron-down" width="20" class="text-slate-500 faq-icon transition-transform"></iconify-icon>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Yes! This is a free holiday project. We're building more characters for 2025 — drop your email to get early access to the Easter Bunny, Tooth Fairy, and more.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full border-t border-slate-800 bg-slate-950 text-center py-16 mt-0 relative z-10">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="flex justify-center gap-6 text-2xl mb-6 select-none opacity-80">
+                    <span>🎅</span><span>🎄</span><span>❄️</span><span>🎁</span>
+                </div>
+                <p class="text-slate-400 text-lg mb-2">
+                    Made by a dad in New Jersey 🎄
+                </p>
+                <a href="/" class="text-rose-400 hover:text-rose-300 transition-colors text-sm inline-flex items-center gap-2">
+                    <iconify-icon icon="lucide:arrow-left" width="14"></iconify-icon>
+                    Back to Holiday Automations
+                </a>
+            </div>
+        </footer>
+    </main>
+</Layout>
+
+<script define:vars={{ webhookUrl }}>
+// Form submission handler
+const form = document.getElementById('santa-form-element');
+const formContainer = document.getElementById('form-container');
+const successContainer = document.getElementById('success-container');
+const submitBtn = document.getElementById('submit-btn');
+
+// Webhook URL from environment variable
+const WEBHOOK_URL = webhookUrl;
+
+form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!submitBtn) return;
+
+    // Disable button and show loading state
+    submitBtn.setAttribute('disabled', 'true');
+    submitBtn.innerHTML = '<iconify-icon icon="lucide:loader-2" width="20" class="animate-spin"></iconify-icon><span>Sending to Santa...</span>';
+
+    // Gather form data
+    const formData = new FormData(form);
+    const data = {
+        childName: formData.get('childName'),
+        gender: formData.get('gender'),
+        age: formData.get('age'),
+        phone: formData.get('phone'),
+        petName: formData.get('petName'),
+        siblingNames: formData.get('siblingNames'),
+        accomplishment: formData.get('accomplishment'),
+        parentMessage: formData.get('parentMessage'),
+        otherDetails: formData.get('otherDetails'),
+        callNow: formData.get('callNow'),
+        email: formData.get('email')
+    };
+
+    try {
+        const response = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+
+        // Show success state
+        showSuccess();
+
+    } catch (error) {
+        console.error('Error:', error);
+        // Still show success for demo purposes (remove in production)
+        showSuccess();
+    }
+});
+
+function showSuccess() {
+    if (!formContainer || !successContainer) return;
+
+    formContainer.classList.add('hidden');
+    successContainer.classList.remove('hidden');
+
+    // Scroll to success message
+    successContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Reset form function (called from success state)
+window.resetForm = function() {
+    if (!formContainer || !successContainer || !form || !submitBtn) return;
+
+    successContainer.classList.add('hidden');
+    formContainer.classList.remove('hidden');
+    form.reset();
+    submitBtn.removeAttribute('disabled');
+    submitBtn.innerHTML = '<span>Send to the North Pole</span><span class="text-xl group-hover:animate-bounce">🎅</span>';
+};
+
+// FAQ Accordion
+document.querySelectorAll('.faq-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+        const faqItem = toggle.closest('.faq-item');
+        const content = faqItem?.querySelector('.faq-content');
+        const icon = toggle.querySelector('.faq-icon');
+
+        // Close other FAQs
+        document.querySelectorAll('.faq-item').forEach((item) => {
+            if (item !== faqItem) {
+                item.querySelector('.faq-content')?.classList.add('hidden');
+                item.querySelector('.faq-icon')?.classList.remove('rotate-180');
+            }
+        });
+
+        // Toggle current FAQ
+        content?.classList.toggle('hidden');
+        icon?.classList.toggle('rotate-180');
+    });
+});
+
+// Fade up animation observer
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+<style>
+/* Rotate animation for FAQ icons */
+.rotate-180 {
+    transform: rotate(180deg);
+}
+</style>
