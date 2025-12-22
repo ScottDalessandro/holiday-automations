@@ -273,6 +273,25 @@ const webhookUrl = import.meta.env.PUBLIC_SANTA_WEBHOOK_URL;
                             >
                         </div>
 
+                        <!-- Country -->
+                        <div>
+                            <label for="country" class="block text-sm font-medium text-slate-300 mb-2">
+                                Country <span class="text-rose-400">*</span>
+                            </label>
+                            <select
+                                id="country"
+                                name="country"
+                                required
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-all"
+                            >
+                                <option value="US" selected>United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="AU">Australia</option>
+                                <option value="IE">Ireland</option>
+                            </select>
+                        </div>
+
                         <!-- Phone Number -->
                         <div>
                             <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">
@@ -560,6 +579,7 @@ form?.addEventListener('submit', async (e) => {
         childName: formData.get('childName'),
         gender: formData.get('gender'),
         age: formData.get('age'),
+        country: formData.get('country'),
         phone: formData.get('phone'),
         petName: formData.get('petName'),
         siblingNames: formData.get('siblingNames'),
