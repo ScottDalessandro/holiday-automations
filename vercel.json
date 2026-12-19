@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/santa",
+      "destination": "https://www.automationweblab.com/santa",
+      "permanent": false
+    },
+    {
+      "source": "/santa/(.*)",
+      "destination": "https://www.automationweblab.com/santa",
+      "permanent": false
+    }
+  ]
+}
